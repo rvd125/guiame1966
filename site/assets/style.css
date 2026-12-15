@@ -52,7 +52,7 @@ body::before {
   content: "";
   position: fixed;
   inset: 0;
-  background-image: var(--watermark-url);
+  background-image: url("emblem.png");
   background-repeat: no-repeat;
   background-position: center center;
   background-size: min(360px, 65vw) auto;

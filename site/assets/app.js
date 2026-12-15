@@ -164,12 +164,19 @@
   if (postCards.length > 0 && (searchInput || filterBtns.length > 0)) {
     var activeCat = "all";
 
+    function normText(s) {
+      return (s || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+    }
+
     function applyFilter() {
-      var q = searchInput ? searchInput.value.trim().toLowerCase() : "";
+      var q = searchInput ? normText(searchInput.value.trim()) : "";
       var visible = 0;
       postCards.forEach(function (card) {
         var cats = (card.getAttribute("data-cats") || "").split(",");
-        var hay = (card.getAttribute("data-search") || "").toLowerCase();
+        var hay = normText(card.getAttribute("data-search") || "");
         var catMatch = activeCat === "all" || cats.indexOf(activeCat) !== -1;
         var textMatch = !q || hay.indexOf(q) !== -1;
         var show = catMatch && textMatch;
