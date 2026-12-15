@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rvd125.github.io/guiame1966/sitemap.xml

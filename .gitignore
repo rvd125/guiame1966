@@ -1,0 +1,6 @@
+# Keep raw WordPress backup and local scratch files off the public repo
+backup/
+verify-report.json
+.DS_Store
+__pycache__/
+*.pyc
